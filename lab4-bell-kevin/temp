@@ -1,0 +1,55 @@
+#!/usr/bin/python3
+# Kevin Bell
+# Lab 4 - Temp
+# CS 3030 - Scripting Languages
+
+def fahrenheitToCelsius(fahrenheit):
+    """Converts degrees Fahrenheit to degrees Celsius."""
+    return (fahrenheit - 32.0) * (5.0 / 9.0)
+
+def celsiusToFahrenheit(celsius):
+    """Converts degrees Celsius to degrees Fahrenheit."""
+    return (9.0 / 5.0) * celsius + 32.0
+
+def main():
+    print("Welcome to the CS 3030 Temperature Conversion Program")
+    
+    while True:
+        # Display the main menu
+        print("\n\tMain Menu")
+        print("\n\t1:Fahrenheit to Celsius")
+        print("\t2:Celsius to Fahrenheit")
+        print("\t3:Exit program")
+        choice = input("\nPlease enter 1, 2 or 3: ")
+
+        # Exit the program if the user chooses option 3
+        if choice == '3':
+            break
+
+        # Handle invalid input for the menu
+        if choice not in ['1', '2']:
+            print("Invalid entry")
+            continue
+
+        # Handle Fahrenheit to Celsius conversion
+        if choice == '1':
+            try:
+                fahrenheit = float(input("Please enter degrees Fahrenheit: "))
+                celsius = fahrenheitToCelsius(fahrenheit)
+                print("\n%.1f degrees Fahrenheit equals %.1f degrees Celsius" % (fahrenheit, celsius))
+            except ValueError:
+                print("Invalid entry")
+                continue
+
+        # Handle Celsius to Fahrenheit conversion
+        elif choice == '2':
+            try:
+                celsius = float(input("Please enter degrees Celsius: "))
+                fahrenheit = celsiusToFahrenheit(celsius)
+                print("\n%.1f degrees Celsius equals %.1f degrees Fahrenheit" % (celsius, fahrenheit))
+            except ValueError:
+                print("Invalid entry")
+                continue
+
+if __name__ == "__main__":
+    main()
